@@ -1,8 +1,8 @@
 # Hi, I'm Berker
 
-I work in product and data analytics and build the products myself. Right now that means a football match-intelligence tool with two forecasting models, a daily browser game and the automation that keeps a brand's channels running. I like taking an idea from a blank page to something people use every day. What I care about most is what a screenshot doesn't show, mainly whether the data is right and the numbers hold up.
+I work in product and data analytics and I build my own products. The biggest one is Macko, a football analysis tool with two forecasting models. I also run a daily film trivia game and I automate the repetitive parts of running a brand's social channels. The part I care about most is the one a screenshot can't show: whether the data is right.
 
-I build mostly in TypeScript and Node.js, with React and Next.js on the front end. I work with Claude Code every day, deciding what gets built and how it looks. Each feature comes with tests and a measurement script, and nothing goes live before I have checked the results myself.
+I build mostly in TypeScript and Node.js, with React and Next.js on the front end. I work with Claude Code every day, at the moment with Opus 5.6. I decide what gets built and how it looks. Features come with tests and a measurement script. I check the results myself before anything goes live.
 
 Open to product, data analytics and AI-automation roles in gaming, sports, tech and customer-experience operations.
 
@@ -10,17 +10,15 @@ Open to product, data analytics and AI-automation roles in gaming, sports, tech 
 
 ---
 
-## Macko: football match intelligence
+## Macko: football match analysis
 
-One screen of evidence per match and two forecasting models you can audit. A measurement loop checks how often they are right.
+Macko puts what is known about a match on one screen and adds forecasts from two models. It then keeps score of how often those forecasts were right.
 
 ![Macko on desktop: the match window for Barcelona vs Real Madrid in its pre-match view, with the recorded forecast, its confidence grade, who scores and coach tenure](assets/macko-hero.png)
 
-<sub>El Clásico, 25 Oct 2026, reopened in its pre-match view. The forecast recorded at 19:57 UTC, three minutes before kick-off, said Barcelona 2-1 with high confidence (60%). Real Madrid won 1-2. The miss stays at the top and the hit is further down (Galatasaray vs Fenerbahçe, 2-1 as forecast).</sub>
+<sub>El Clásico, 25 Oct 2026, reopened in its pre-match view. The forecast recorded three minutes before kick-off (19:57 UTC) was Barcelona 2-1 with high confidence (60%). Real Madrid won 1-2. Galatasaray vs Fenerbahçe, further down, finished 2-1 as forecast.</sub>
 
-Pre-match information is scattered across a dozen sources. Most predictions can't explain themselves or say how often they turn out right.
-
-Macko turns every match into a sourced match file and a forecast that explains itself. It covers 100+ matches a day (European leagues, UEFA competitions and the NBA), with live, upcoming and finished views and a nine-day calendar. It shows probabilities and the evidence behind them and makes no recommendations. It is a personal research tool and is not open to the public.
+Before a match, the useful information is spread over a dozen sites. Most predictions come without a reason or a track record. Macko collects the information, gives a reason for each forecast and shows its record. On a busy day it covers more than 100 matches from the European football leagues, the UEFA competitions, the NBA, the EuroLeague and three more European basketball cups. It is a personal research tool and is not open to the public.
 
 <p align="center"><b>The independent model</b>: Galatasaray vs Fenerbahçe in its own match file, built without market prices. Pre-match view, rebuilt only from data available before match day</p>
 
@@ -28,9 +26,9 @@ Macko turns every match into a sourced match file and a forecast that explains i
 
 <table>
   <tr>
-    <td width="33%" align="center"><kbd>Absentees</kbd><br><sub>Who is likely to be missing, with a probability learned from the past for each name</sub></td>
-    <td width="33%" align="center"><kbd>Line-ups</kbd><br><sub>Probable line-ups for both teams in club colours, replaced by the real ones as soon as they are announced</sub></td>
-    <td width="33%" align="center"><kbd>Form & calendar</kbd><br><sub>Last ten results, congestion and rest days, goals against expectation match by match</sub></td>
+    <td width="33%" align="center"><kbd>Absentees</kbd><br><sub>Who is likely to be missing, with a probability for each name learned from past matches</sub></td>
+    <td width="33%" align="center"><kbd>Line-ups</kbd><br><sub>Probable line-ups in club colours, replaced by the real ones once they are announced</sub></td>
+    <td width="33%" align="center"><kbd>Form & calendar</kbd><br><sub>Last ten results, rest days and goals against expectation for each match</sub></td>
   </tr>
 </table>
 
@@ -41,53 +39,61 @@ Macko turns every match into a sourced match file and a forecast that explains i
 <table>
   <tr>
     <td width="33%" align="center"><kbd>Analysis</kbd><br><sub>Result and score with a confidence grade, who scores and what moved the forecast</sub></td>
-    <td width="33%" align="center"><kbd>Probabilities</kbd><br><sub>The most likely score inside the chosen result, then the full score grid</sub></td>
-    <td width="33%" align="center"><kbd>Weather</kbd><br><sub>Kick-off weather from Open-Meteo (the observed weather, for a finished match) and how each team has done in it</sub></td>
+    <td width="33%" align="center"><kbd>Probabilities</kbd><br><sub>The most likely score for the chosen result, then the full score grid</sub></td>
+    <td width="33%" align="center"><kbd>Weather</kbd><br><sub>Kick-off weather from Open-Meteo and how each team has done in it</sub></td>
   </tr>
 </table>
 
-**What's inside**
+### What it does
 
-- **A sourced match file.** Scorers and assists, the last five results, coach tenure, travel distance, rest days and kick-off weather. Where a source has nothing, it says "no data" instead of guessing.
-- **An availability model.** Each player is placed in a class ("missed the last two matches", "suspended", "subbed off before half-time"). The model learns from past matches how often each class actually sits out: 93% for "missed the last two" and 86% for suspensions. The screen shows each name with its number.
-- **Live match view.** Possession, shots, expected goals (xG and xGOT), big chances, PPDA and a pressure timeline during the game, plus line-ups as soon as they are announced. Built mobile-first.
-- **Two models side by side.** The first starts from the market consensus and adjusts it within tight caps for form, injuries and weather. The second is fully independent: a layered Poisson goal model trained week by week only on the past (5,895 detailed matches with line-ups, player stats and goal events across ten leagues, plus 4,010 result-only rows, all since 2024-25). It never sees market prices (closing prices are stored only to measure it) and shows, factor by factor, where it disagrees and why.
-- **A pre-match view for finished matches.** Any finished match can be reopened as it looked before kick-off. The first model's forecast comes from the record locked at kick-off. The independent model is retrained only on matches played before that day, with player stats cut at kick-off. Every screenshot here uses this view, with its on-screen label hidden to keep the shots clean.
+- The match file has scorers and assists, the last five results, coach tenure, travel distance, rest days and kick-off weather. If a source has nothing, the screen says "no data".
+- Likely absentees come with a probability, based on how often players in the same situation sat out in the past. That is 93% for players who missed the last two matches and 86% for suspensions.
+- During a game it shows possession, shots, expected goals (xG and xGOT), big chances, PPDA and a pressure timeline. Line-ups appear as soon as they are announced.
+- The first model starts from the market consensus and moves away from it within tight caps for form, injuries and weather.
+- The second model never sees market prices, which are stored only to measure it. It is a layered Poisson goal model trained week by week on earlier matches. The data since 2024-25 is 5,895 matches from ten leagues with line-ups, player stats and goal events, plus 4,010 matches with results only. The screen shows factor by factor where it disagrees with the market.
+- Any finished match can be reopened as it looked before kick-off. The first model's forecast comes from the record locked at kick-off. The second is retrained on matches played before that day. Every screenshot here uses this view, with its on-screen label hidden.
 
 ![The independent model on desktop, El Clásico in its pre-match view: its own probabilities, pros and cons per factor, likely absentees, travel, rest and weather](assets/macko-medyum.png)
 
-<sub>El Clásico, 25 Oct 2026 (Barcelona 1-2 Real Madrid), pre-match view. The market had Barcelona at 61%. The data-driven independent model (Medyum A in the app) was even more confident at 69%. The rule-based variant was more cautious (54% Barcelona, 24% draw). All three favoured Barcelona and all three were wrong. One match proves little either way. The numbers below cover 5,849 of them.</sub>
+<sub>El Clásico again, on the independent model's screen. The market had Barcelona at 61% and the independent model (Medyum A in the app) went higher, at 69%. A rule-based variant said 54%, with 24% for the draw. All three favoured Barcelona and all three were wrong. One match says very little, so the numbers below cover 5,849.</sub>
 
-**How often it is right**
+### How often it is right
 
-- **The first model**, backtested on 5,849 finished matches (August 2024 to October 2026, two full seasons and the current one, ten leagues, closing prices):
-  - Rebuilding the decision rule (pick the result first, then the most likely score within it) raised the share of correct results from 51.1% to 54.9%, with a similar gain in each season (+3.6, +3.8 and +4.6 points). "1-1" picks fell from 30% to 10%.
-  - Simply picking the market favourite gets 55.9% on the same matches, so the model does not beat the market at calling the winner. Where it goes against the favourite it loses slightly. That rule is what I am working on next.
-  - The confidence grade now tracks accuracy. High-confidence calls are right 70.0% of the time (n=2,215, 95% CI 68–72), medium 50.2% and low 38.7%. The old grade was upside down, with "high" right 49.5% of the time and "medium" 60.0%.
+I backtested the first model on 5,849 finished matches from ten leagues, played between August 2024 and October 2026, using closing prices.
 
-  | | Correct result | "High" grade correct | Log-loss (lower is better) |
-  |---|---|---|---|
-  | v1, old rule | 51.1% | 49.5% | 0.964 |
-  | v2, current | **54.9%** | **70.0%** (n=2,215) | **0.954** |
-  | Market favourite | 55.9% | — | 0.954 |
+| | Correct result | "High" grade correct | Log-loss (lower is better) |
+|---|---|---|---|
+| v1, old rule | 51.1% | 49.5% | 0.964 |
+| v2, current | **54.9%** | **70.0%** (n=2,215) | **0.954** |
+| Market favourite | 55.9% | n/a | 0.954 |
 
-- **The independent model** has no edge over the market yet. In a walk-forward backtest, where each week's model is trained only on earlier weeks, its log-loss is 0.985 against the market's 0.955 on 5,169 matches (the first three months are used only for training). The app says this on screen and keeps the model labelled beta until two to three months of live tracking show otherwise.
-- **Live tracking** since 16 October: 1,030 forecasts recorded at the time they were made, 740 of them settled so far. Across every league the app covers, 55.1% of settled forecasts got the result right (95% CI 52–59) and high-confidence calls were right 66.4% of the time (n=301), in line with the backtest.
-- **A rule-based variant** built from my own football intuitions was tested the same way, with its parameters frozen before the test. It did worse than the data-driven model on 617 matches. The write-up shows which rule did the damage.
+The gain from v1 to v2 came from changing the decision rule. It now picks the result first and then the most likely score for that result. The improvement was similar in every season (+3.6, +3.8 and +4.6 points) and 1-1 picks fell from 30% to 10%.
 
-Macko is built to run unattended. Request budgets, a circuit breaker and disk caches keep it up when a data feed fails. Model training runs in a worker thread so the dashboard stays responsive. Every model change re-runs the backtest before it goes live.
+The model does not beat the market. Picking the favourite every time gets 55.9% on the same matches, and where the model goes against the favourite it loses slightly. I am working on that rule next.
 
-In November 2026 I moved Macko from Next.js 14 to 15 and from React 18 to 19, mainly to close security advisories the old version would never get a fix for. Before merging I compared 24 screens (12 views at desktop and mobile widths) pixel by pixel against the old version, using recorded data and a frozen clock. No screen changed beyond anti-aliasing noise. The upgrade cleared every critical npm audit advisory but also opened two new endpoints outside the login check, which I found and closed. I measured how each API route caches data on both versions, so no screen would quietly start showing stale data. All 332 automated tests pass.
+The confidence grade does track accuracy now. High-confidence calls are right 70.0% of the time (95% CI 68–72), medium 50.2% and low 38.7%. In v1 the grade was upside down: "high" was right 49.5% of the time and "medium" 60.0%.
 
-`Next.js 15` `React 19` `TypeScript` `Node.js worker threads` `Poisson and ridge regression` `walk-forward validation` `ESPN` `FotMob` `FPL` `Open-Meteo` `Wikidata`
+The independent model has no edge over the market yet. In a walk-forward backtest on 5,169 matches its log-loss is 0.985 against the market's 0.955. The app says so on screen and the model stays in beta. I also tested a variant built from my own football intuitions, with its parameters frozen beforehand. It did worse than the data-driven model on 617 matches.
+
+Macko has also recorded its forecasts live since 16 October 2026. So far 1,679 are on file and 1,534 are settled. Of those, 56.8% got the result right (95% CI 54–59). High-confidence calls were right 70.3% of the time (n=596). The market favourite got 57.8% on the same matches. There is a one-month gap from mid-November, when the app wasn't running.
+
+### What changed in November and December
+
+Goals now reach the screen faster. One evening in December the app showed a goal 138 seconds after another live feed had it. The server now checks that feed for changes every two seconds and pushes new scores to the browser, so a background tab gets them too. If a goal is ruled out, the app waits 45 seconds to be sure the score has really dropped and then sends a "goal cancelled" notification.
+
+I also redesigned the interface. Most pages now share one design language, and the whole app uses one typeface and one glossary behind every "?" on the screen. Pointing at a match lifts it and dims the rest, which helps on days with 100 matches. New users get a short tour and a help page sorted by topic.
+
+In November I moved Macko from Next.js 14 to 15 and from React 18 to 19, mainly to close security advisories that the old version would never get a fix for. Before merging I compared 24 screens pixel by pixel against the old version, using recorded data and a frozen clock. Nothing changed beyond anti-aliasing noise. The upgrade did open two new endpoints outside the login check, which I found and closed. The test suite had 332 tests at that point and has 599 now.
+
+`Next.js 15` `React 19` `TypeScript` `Node.js worker threads` `Server-sent events` `Poisson and ridge regression` `walk-forward validation` `ESPN` `FotMob` `FPL` `Open-Meteo` `Wikidata`
 
 ## Kutubil: daily film trivia grid ([play it](https://oyna.kutubil.workers.dev))
 
 ![Kutubil](assets/kutubil.png)
 
-**Built and shipped in under 24 hours.** The first commit went in on a Saturday evening. By the next afternoon the game was live on Cloudflare with its data pipeline and online rooms working. Automated backups and a guarded deploy followed that evening.
+A daily 3×3 grid for film fans: name an actor who fits both the row and the column. I built it in under 24 hours. The first commit went in on a Saturday evening and by the next afternoon the game was live on Cloudflare, with its data pipeline and online rooms working.
 
-A daily 3×3 grid for film fans: name an actor who fits both the row and the column. Film data comes from Wikidata and TMDB and is cleaned into six catalogues (global, Turkish film and TV, Korean, Gen-Z and a mix). A generator builds a new grid every night. You can also challenge a friend in a live room. I also built a playable-ad version of the game for seven ad networks.
+Film data comes from Wikidata and TMDB and is cleaned into six catalogues (global, Turkish film and TV, Korean, Gen-Z and a mix). A generator builds a new grid every night. You can also play a friend in a live room. There is a playable-ad version for seven ad networks as well.
 
 `React 19` `Vite` `TypeScript` `Cloudflare Workers` `D1` `Durable Objects`
 
@@ -95,25 +101,24 @@ A daily 3×3 grid for film fans: name an actor who fits both the row and the col
 
 ![Firing XI](assets/firing-xi.png)
 
-Managers build squads and play each other in a weekly league. I wrote the simulator before the game, because the hard part is making sure the rules give every manager a fair season. Every rule change runs through hundreds of simulated seasons and 500+ tests before it reaches the game. The game is mobile-first, with a pitch view, kit-style player cards and drag-and-drop line-ups. The repo is private for now, but I'm happy to walk anyone through it.
+Managers build squads and play each other in a weekly league. I wrote the simulator before the game, because the hard part is making the rules fair for every manager. A rule change has to get through hundreds of simulated seasons and more than 500 tests before it reaches the game. It is designed for phones first, with a pitch view, kit-style player cards and drag-and-drop line-ups. The repo is private for now, but I'm happy to walk anyone through it.
 
 `Node.js` `JavaScript` `CSS` `Headless browser testing`
 
 ---
 
-## AI-powered automation and brand systems
+## Automation and brand work
 
-I also automate repetitive work with agents, data pipelines and on-brand template systems. Some examples:
-
-- **Job-market pipeline.** Collects new listings twice a day and scores each one against my CV with a rule layer plus an LLM rubric. An audit checked the rubric's reasons against the listing text and found them 97–100% grounded, with no invented claims. Results go to a Google Sheet. The whole pipeline runs unattended on Windows Task Scheduler with a health check and a desktop alert when something breaks.
-- **Brand systems in Claude Design.** For Firing XI I designed the whole identity on a Claude Design canvas, from the logo and the colour and type tokens to ready-made templates for posts, stories and thumbnails. Everything reads from one tokens file, so a new post comes out on-brand without redesign work. The game's interface uses the same file.
-- **Social content agent** for a football game's accounts. It learns the brand's voice from past posts, plans a week of varied ideas across content pillars and writes a ready-to-use image prompt for each, with automated checks against the brand rules.
-- **Football news content engine.** Headline in, fact-checked Instagram carousel plus captions for Instagram and X out. Slides are rendered from HTML templates, so Turkish characters always come out right.
-- **Daily AI news digest.** Collects Claude and Anthropic news every morning, summarises it in Turkish and adds a new page to a Google Slides "magazine" with a linked table of contents.
+- A job-listing pipeline that I start with one click. It collects new listings, scores each one against my CV with fixed rules and an LLM, then writes the results to a Google Sheet. I audited the reasons the LLM gave against the listing text and found 97–100% of them grounded, with no invented claims.
+- The visual identity of Firing XI, designed on a Claude Design canvas: logo, colours, type and templates for posts, stories and thumbnails. The posts and the game's interface read from the same tokens file.
+- A social content agent for a football game's accounts. It learned the brand's voice from past posts. It plans a week of ideas, writes an image prompt for each one and checks its own output against the brand rules.
+- A football news tool that takes a headline and returns a fact-checked Instagram carousel, with captions for Instagram and X. The slides are rendered from HTML templates, so Turkish characters always come out right.
+- A daily digest of Claude and Anthropic news. It is written in Turkish and added every morning as a new page in a Google Slides "magazine".
 
 ## Also built
 
-- **Match highlight simulation:** turns raw player-tracking data into an animated 2D highlight reel, plus a clip list analysts can filter in Excel.
-- **Tek Taht:** a strategy game prototype with design documents, 47 SVG sprites and a playable single-file build.
-- **Studio work** on a football management game: parts of the playable prototype (React, Vite, Playwright) and the landing page (Next.js).
+- A match highlight simulation that turns raw player-tracking data into an animated 2D reel, plus a clip list analysts can filter in Excel.
+- Tek Taht, a strategy game prototype with design documents, 47 SVG sprites and a playable single-file build.
+- Parts of the playable prototype (React, Vite, Playwright) and the landing page (Next.js) of a football management game, as studio work.
 - A car-rental website for a client and a small generative-visuals tool for Reels.
+
