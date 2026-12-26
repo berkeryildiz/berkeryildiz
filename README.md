@@ -74,10 +74,10 @@ Medyum is a layered Poisson goal model trained week by week on earlier matches. 
 <tr>
 <td width="2000">
 <details>
-<summary><b>82 bugs a second agent confirmed</b></summary>
+<summary><b>82 bugs found in an audit, all fixed</b></summary>
 <br>
 
-In December I had Claude Code agents audit Macko, split into 13 areas. Every problem they reported went to a second agent that was told to disprove it. That left 82 confirmed bugs, and 50 have a fix so far.
+In December I had Claude Code agents audit Macko, split into 13 areas. A second agent was told to disprove what they reported, and three findings were checked by reproducing them instead. That left 82 confirmed bugs. All of them are fixed.
 
 One evening the app showed a goal 138 seconds after another live feed had it. The server now follows that feed and pushes each change to the browser.
 
@@ -116,10 +116,3 @@ I wrote the simulator first, because the hard part is making the rules fair for 
 
 - A job search pipeline that starts with one click. It scores each new listing against my CV with fixed rules and an LLM, then writes the results to a Google Sheet. I checked the LLM's reasons against the listing text: 97–100% were grounded.
 - A social content agent for a football game's accounts. It plans a week of ideas and checks its own output against the brand rules.
-- A football news tool that takes a headline and returns a fact-checked Instagram carousel.
-
-I work with Claude Code every day. I decide what gets built and how it looks, and I check the results myself before anything goes live.
-
----
-
-If any of this is close to what your team needs, [send me a message on LinkedIn](https://www.linkedin.com/in/berkeryildiz) or [write to me](mailto:berkeryildiz99@gmail.com).
