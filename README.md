@@ -1,12 +1,12 @@
 # Berker Yıldız
 
-**I work in product and data analytics, and I build and ship my own products.**
+**I'm a product and data analyst, and I build and ship my own products.**
 
 My largest project, Macko, forecasts football matches and records every forecast before kick-off. This is the whole record, misses included:
 
 <img src="assets/live-record.svg" width="100%" alt="Every settled forecast as a dot, grouped by confidence. High: 70% right, the market expected 67%. Medium: 55% right, the market expected 49%. Low: 36% right, the market expected 36%.">
 
-<sub>Each dot is one live forecast since 16 October 2026: 1,563 settled, bright when the result was right. The green line marks how many the market expected.</sub>
+<sub>Each dot is one live forecast: 1,563 settled between 16 October and 24 December 2026, bright when the result was right. The green line marks how many the market expected.</sub>
 
 Medium-confidence calls did best against the market: 334 came in, where prices implied 297. Every one of them was also the market's favourite, so I read that gap as a good spell for favourites. Always picking the favourite would have been right 57.7% of the time, against 56.8% for Macko.
 
@@ -26,7 +26,7 @@ Click a card to read about [Macko](#macko-a-forecast-you-can-check-afterwards), 
 
 ## Macko: a forecast you can check afterwards
 
-Before a match, the useful information is spread over a dozen sites, and most predictions come without a reason or a track record. Macko puts it on one screen, gives a reason for each forecast and shows how often it has been right. It is a personal research tool and is not open to the public.
+Before a match, the useful information is spread over many sites, and it is hard to tell how often a forecast has been right. Macko puts it on one screen, gives a reason for each forecast and keeps its own record. It is a personal research tool that runs on my computer and is not open to the public. It has no connection to Mackolik, whose stock code is also MACKO, and uses none of its data.
 
 Two models sit side by side in every match window. **Piyasa** (Turkish for "market") starts from market prices and adjusts them for form, injuries and weather. The record above is this model's. **Medyum** is the one I built from scratch: it never sees prices and works from goals, line-ups and rest days.
 
@@ -43,15 +43,15 @@ Two models sit side by side in every match window. **Piyasa** (Turkish for "mark
 <summary><b>How the backtest changed a rule</b></summary>
 <br>
 
-I backtested the first model on 5,849 finished matches from ten leagues, using closing prices.
+I backtested Piyasa on 5,849 finished matches from ten leagues, using closing prices.
 
 - Old rule: 51.1% of results right, and 49.5% of the "High" grade calls
 - Current rule: **54.9%** of results right, and **70.0%** of the "High" grade calls
 - Market favourite: 55.9% of results right
 
-The gain came from picking the result first and then the most likely score for it. The model does not beat the market. Where it goes against the favourite it still loses slightly, and I am working on that rule next.
+The gain came from picking the result first and then the most likely score for it. The model does not beat the market, and the live record shows where the gap comes from. It went against the favourite 137 times and was right 39 times, while the favourite won 53. I am working on that rule next.
 
-The live record has a one-month gap from mid-November, when the app wasn't running.
+The live record has a five-week gap, from 10 November to 15 December, when the app wasn't running.
 
 </details>
 </td>
@@ -62,7 +62,7 @@ The live record has a one-month gap from mid-November, when the app wasn't runni
 <summary><b>A second model without prices</b></summary>
 <br>
 
-Medyum is a layered Poisson goal model trained week by week on earlier matches. In a walk-forward backtest on 5,169 matches its log-loss was 0.985 against the market's 0.955 (lower is better). It has no edge over the market yet, the app says so on screen, and the model stays in beta.
+Medyum is a layered Poisson goal model trained week by week on earlier matches. In a walk-forward backtest its log-loss was 0.985 against the market's 0.955 (lower is better). That test covers 5,169 matches, because scoring starts in November 2024, once the model had a few months of matches to learn from. It has no edge over the market yet, the app says so on screen, and the model stays in beta.
 
 <img src="assets/macko-medyum.webp" width="100%" alt="The Medyum tab for PSV v Club Brugge: attack, defence and goalkeeper form for each team, with the share each one added or took away">
 
@@ -79,7 +79,7 @@ Medyum is a layered Poisson goal model trained week by week on earlier matches. 
 
 In December I had Claude Code agents audit Macko, split into 13 areas. A second agent was told to disprove what they reported, and three findings were checked by reproducing them instead. That left 82 confirmed bugs. All of them are fixed.
 
-One evening the app showed a goal 138 seconds after another live feed had it. The server now follows that feed and pushes each change to the browser.
+One evening the app showed a goal 138 seconds behind another source. The server now checks a small list of changes every two seconds and pushes each one to the browser.
 
 </details>
 </td>
@@ -88,7 +88,7 @@ One evening the app showed a goal 138 seconds after another live feed had it. Th
 
 `Next.js 15` `React 19` `TypeScript` `Server-sent events` `Poisson and ridge regression` `Walk-forward validation`
 
-<sub>Clips are made from real screens of the app, in Turkish. The match list replays data recorded on 8 November 2026 at 18:47: 1 is a home win, X a draw and 2 an away win. Prices, the goal-total rows, one menu item and the "pre-match view" line are hidden. I added the cursor, the captions and progress bars, the blurred background, the percentages beside the bars and the club colours of PSV and Brugge. Piyasa gave PSV 51% on file; the clip shows 50%, recalculated with the match analysis.</sub>
+<sub>Clips use real screens of the app, in Turkish, edited for this page: I added the cursor, captions and percentages and hid market prices and a few rows. The match list replays 8 November 2026 at 18:47, where 1 is a home win, X a draw and 2 an away win. Piyasa gave PSV 51% on file; the clip shows 50%, recalculated with the match analysis.</sub>
 
 ## Kutubil: from first commit to live in under 24 hours
 
@@ -96,7 +96,7 @@ One evening the app showed a goal 138 seconds after another live feed had it. Th
 
 A daily 3×3 grid for film fans: name an actor who fits both the row and the column. The first commit went in on a Saturday evening and by the next afternoon the game was live on Cloudflare, with its data pipeline and online rooms working. [Play it here](https://oyna.kutubil.workers.dev) (in Turkish).
 
-Film data comes from Wikidata and TMDB and is cleaned into six catalogues. A generator builds a new grid every night. The clips come from the short English version, a playable ad packaged for seven ad networks. I hid its button and hint hand.
+Film data comes from Wikidata and is cleaned into six catalogues. A generator builds the grids months ahead, and a new one opens every day. The clips come from the short English version, a playable ad exported in the formats of networks such as Meta, Google Ads and TikTok. I hid its button and hint hand.
 
 `React 19` `Vite` `TypeScript` `Cloudflare Workers` `D1` `Durable Objects`
 
@@ -116,3 +116,10 @@ I wrote the simulator first, because the hard part is making the rules fair for 
 
 - A job search pipeline that starts with one click. It scores each new listing against my CV with fixed rules and an LLM, then writes the results to a Google Sheet. I checked the LLM's reasons against the listing text: 97–100% were grounded.
 - A social content agent for a football game's accounts. It plans a week of ideas and checks its own output against the brand rules.
+- A football news tool that takes a headline and returns a fact-checked Instagram carousel.
+
+I work with Claude Code every day. I decide what gets built and how it looks, and I check the results myself before anything goes live.
+
+---
+
+If any of this is close to what your team needs, [send me a message on LinkedIn](https://www.linkedin.com/in/berkeryildiz) or [write to me](mailto:berkeryildiz99@gmail.com).
