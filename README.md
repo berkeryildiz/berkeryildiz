@@ -18,17 +18,11 @@ I'm open to product, data analytics and AI-automation roles in gaming, sports, t
 
 ## Projects
 
-<a href="#macko-a-forecast-you-can-check-afterwards"><img src="assets/macko-matches.webp" width="100%" alt="Macko's match page: a click opens Alanyaspor v Trabzonspor inside the list, then a window shows both forecasts, expected goals and the pressure chart"></a>
+<a href="#macko-a-forecast-you-can-check-afterwards"><img src="assets/card-macko-matches.webp" width="100%" alt="Macko: Alanyaspor v Trabzonspor opens from the match list, then a window compares two forecasts and shows expected goals and the pressure chart"></a>
 
-[**Macko**](#macko-a-forecast-you-can-check-afterwards)<br>
-Football forecasts with a reason for each one. In use, private.
+<a href="#kutubil-from-first-commit-to-live-in-under-24-hours"><img src="assets/card-kutubil.webp" width="49%" alt="Kutubil: three squares of the film grid are filled in, starting with Gary Oldman for Harry Potter and Batman films"></a> <a href="#firing-xi-a-fantasy-league-i-am-still-building"><img src="assets/card-firing-xi.webp" width="49%" alt="Firing XI on a phone: a drafted squad lined up 4-3-3, ready to play week one"></a>
 
-<table>
-  <tr>
-    <td width="50%" valign="top"><a href="#kutubil-from-first-commit-to-live-in-under-24-hours"><img src="assets/kutubil.webp" width="100%" alt="Kutubil's English playable: a wrong answer for Harry Potter and Batman films, then Gary Oldman is correct"></a><br><a href="#kutubil-from-first-commit-to-live-in-under-24-hours"><b>Kutubil</b></a><br>Daily film trivia with live rooms. <a href="https://oyna.kutubil.workers.dev">Play it</a> in Turkish.</td>
-    <td width="50%" valign="top"><a href="#firing-xi-a-fantasy-league-i-am-still-building"><img src="assets/firing-xi.webp" width="100%" alt="Firing XI on a phone: the week summary, a finished match and the squad on the pitch"></a><br><a href="#firing-xi-a-fantasy-league-i-am-still-building"><b>Firing XI</b></a><br>Fantasy transfer league. In development, not released yet.</td>
-  </tr>
-</table>
+Click a card to read about [Macko](#macko-a-forecast-you-can-check-afterwards), [Kutubil](#kutubil-from-first-commit-to-live-in-under-24-hours) or [Firing XI](#firing-xi-a-fantasy-league-i-am-still-building). Kutubil is live and you can [play it in Turkish](https://oyna.kutubil.workers.dev).
 
 ## Macko: a forecast you can check afterwards
 
@@ -40,28 +34,32 @@ Two models sit side by side in every match window. **Piyasa** (Turkish for "mark
 
 <sub>PSV v Club Brugge, 4 November 2026, in the pre-match view. Piyasa had 2-1 to PSV on file two minutes before kick-off. Medyum said 1-2 when I ran it the next day on data from before match day, and 1-2 was the score. I chose this match because the models disagreed. They have picked different results in 34 of 196 matches, and there Piyasa was right 18 times and Medyum 6. G, B and M stand for win, draw and loss.</sub>
 
-<details>
-<summary><b>The backtest, and the rule it made me change</b></summary>
+**More about Macko.** Click a title to open it.
 
+<table>
+<tr>
+<td width="2000">
+<details open>
+<summary><b>How the backtest changed a rule</b></summary>
 <br>
 
 I backtested the first model on 5,849 finished matches from ten leagues, using closing prices.
 
-| | Correct result | "High" grade correct |
-|---|---|---|
-| Old rule | 51.1% | 49.5% |
-| Current rule | **54.9%** | **70.0%** |
-| Market favourite | 55.9% | n/a |
+- Old rule: 51.1% of results right, and 49.5% of the "High" grade calls
+- Current rule: **54.9%** of results right, and **70.0%** of the "High" grade calls
+- Market favourite: 55.9% of results right
 
 The gain came from picking the result first and then the most likely score for it. The model does not beat the market. Where it goes against the favourite it still loses slightly, and I am working on that rule next.
 
 The live record has a one-month gap from mid-November, when the app wasn't running.
 
 </details>
-
+</td>
+</tr>
+<tr>
+<td width="2000">
 <details>
-<summary><b>The second model, built without market prices</b></summary>
-
+<summary><b>A second model without prices</b></summary>
 <br>
 
 Medyum is a layered Poisson goal model trained week by week on earlier matches. In a walk-forward backtest on 5,169 matches its log-loss was 0.985 against the market's 0.955 (lower is better). It has no edge over the market yet, the app says so on screen, and the model stays in beta.
@@ -71,10 +69,12 @@ Medyum is a layered Poisson goal model trained week by week on earlier matches. 
 <sub>Each percentage is how much that factor changed the expected goals it affects.</sub>
 
 </details>
-
+</td>
+</tr>
+<tr>
+<td width="2000">
 <details>
-<summary><b>82 bugs, each confirmed by a second agent</b></summary>
-
+<summary><b>82 bugs a second agent confirmed</b></summary>
 <br>
 
 In December I had Claude Code agents audit Macko, split into 13 areas. Every problem they reported went to a second agent that was told to disprove it. That left 82 confirmed bugs, and 50 have a fix so far.
@@ -82,22 +82,29 @@ In December I had Claude Code agents audit Macko, split into 13 areas. Every pro
 One evening the app showed a goal 138 seconds after another live feed had it. The server now follows that feed and pushes each change to the browser.
 
 </details>
-
-<br>
+</td>
+</tr>
+</table>
 
 `Next.js 15` `React 19` `TypeScript` `Server-sent events` `Poisson and ridge regression` `Walk-forward validation`
 
-<sub>Clips are made from real screens of the app, in Turkish. The match list replays data recorded on 8 November 2026 at 18:47: 1 is a home win, X a draw and 2 an away win. Prices, the goal-total rows, one menu item and the "pre-match view" line are hidden. I added the cursor, the percentages beside the bars and the club colours of PSV and Brugge. Piyasa gave PSV 51% on file; the clip shows 50%, recalculated with the match analysis.</sub>
+<sub>Clips are made from real screens of the app, in Turkish. The match list replays data recorded on 8 November 2026 at 18:47: 1 is a home win, X a draw and 2 an away win. Prices, the goal-total rows, one menu item and the "pre-match view" line are hidden. I added the cursor, the captions and progress bars, the blurred background, the percentages beside the bars and the club colours of PSV and Brugge. Piyasa gave PSV 51% on file; the clip shows 50%, recalculated with the match analysis.</sub>
 
 ## Kutubil: from first commit to live in under 24 hours
 
+<img src="assets/kutubil-wide.webp" width="100%" alt="Kutubil's English version: Christian Bale is wrong for Harry Potter and Batman films, Gary Oldman is right, then two more squares are solved">
+
 A daily 3×3 grid for film fans: name an actor who fits both the row and the column. The first commit went in on a Saturday evening and by the next afternoon the game was live on Cloudflare, with its data pipeline and online rooms working. [Play it here](https://oyna.kutubil.workers.dev) (in Turkish).
 
-Film data comes from Wikidata and TMDB and is cleaned into six catalogues. A generator builds a new grid every night. The clip comes from the short English version, a playable ad packaged for seven ad networks.
+Film data comes from Wikidata and TMDB and is cleaned into six catalogues. A generator builds a new grid every night. The clips come from the short English version, a playable ad packaged for seven ad networks. I hid its button and hint hand.
 
 `React 19` `Vite` `TypeScript` `Cloudflare Workers` `D1` `Durable Objects`
 
 ## Firing XI: a fantasy league I am still building
+
+<img src="assets/firing-xi.webp" width="100%" alt="Three Firing XI phone screens: the home screen, a 2-1 away win in week two and the squad on the pitch">
+
+<sub>Screens from the local build, in Turkish. All players and clubs are made up.</sub>
 
 A fantasy league where managers build squads through transfers and play each other every week. It is still in development and has not been released.
 
